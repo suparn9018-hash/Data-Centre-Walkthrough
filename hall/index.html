@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antriksh Cloud: walk-through</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231E1B4B'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="viewer/viewer.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Walk-through picture. Drag to look round, arrow keys to turn and walk."></canvas>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="marks"></div>
+<div id="fade"></div>
+
+<header id="top">
+  <div id="brand"><b>Antriksh Cloud</b><span id="tourtitle"></span></div>
+  <nav id="spaces" aria-label="Space"></nav>
+</header>
+<div id="spacemenu" role="group" aria-label="Rooms" hidden></div>
+<div id="floors" role="group" aria-label="Floor" hidden></div>
+<div id="place" aria-live="polite"><b id="floorname" hidden></b><span id="placename"></span><span id="plannote" hidden></span><em id="standin" hidden>Stand-in pictures</em></div>
+
+<aside id="card" aria-live="polite" hidden>
+  <button id="cardclose" class="plain" aria-label="Close the card"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p id="cardnum"></p>
+  <h2 id="cardtitle"></h2>
+  <p id="cardfig"><strong></strong><span></span></p>
+  <p id="cardtext"></p>
+  <p id="cardsrc"></p>
+</aside>
+
+<div id="floornote" aria-hidden="true" hidden></div>
+<div id="tip" hidden></div>
+<div id="hint" hidden></div>
+<div id="busy" hidden></div>
+
+<footer id="bar">
+  <div id="views" role="group" aria-label="View">
+    <button data-view="walk" title="Walk (1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 8.5v6M12 14.5l-3 6M12 14.5l3 6M7.5 12l4.5-2.5 4.5 2.5"/></svg><span>Walk</span></button>
+    <button data-view="dollhouse" title="Dollhouse (2)"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Dollhouse</span></button>
+    <button data-view="plan" title="Floor plan (3)"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 11h7M11 4v10M15 20v-6h5"/></svg><span>Plan</span></button>
+  </div>
+  <div id="route" role="group" aria-label="Guided route">
+    <button id="prev" title="Previous stop (P)" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="play" title="Play the route (space bar)" aria-label="Play the route" aria-pressed="false"><svg class="a" viewBox="0 0 24 24"><path class="f" d="M8 5l11 7-11 7z"/></svg><svg class="b" viewBox="0 0 24 24"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <button id="next" title="Next stop (N)" aria-label="Next stop"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="stop" title="Open this stop"><span id="stopnum"></span><span id="stopname"></span></button>
+    <i id="prog"></i>
+  </div>
+  <div id="tools" role="group" aria-label="Tools">
+    <button id="measure" title="Measure (M): dollhouse and plan" aria-label="Measure" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16L16 3l5 5L8 21zM7 12l2.5 2.5M10.5 8.5L12 10M14 5l2.5 2.5"/></svg></button>
+    <button id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="help" title="Help (H)" aria-label="Help" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 9.2a3 3 0 1 1 4.2 2.7c-.900.5-1.2 1-1.2 2.1M12 17.5v.3"/></svg></button>
+  </div>
+</footer>
+
+<section id="helpcard" role="dialog" aria-label="Help" hidden>
+  <button id="helpclose" class="plain" aria-label="Close help"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>How to move</h2>
+  <dl>
+    <dt>Look round</dt><dd>Drag, or left and right arrow keys</dd>
+    <dt>Walk</dt><dd>Click a ring on the floor, or up and down arrow keys</dd>
+    <dt>Change floor</dt><dd>Click a floor in the list at the side</dd>
+    <dt>Zoom</dt><dd>Scroll, pinch, or + and -</dd>
+    <dt>Information</dt><dd>Click a numbered pin</dd>
+    <dt>Guided route</dt><dd>N next, P previous, space bar to play or stop</dd>
+    <dt>Views</dt><dd>1 walk, 2 dollhouse, 3 plan. Click a dot to go there</dd>
+    <dt>Measure</dt><dd>M in the dollhouse or plan, then click two points</dd>
+  </dl>
+</section>
+
+<div id="fail" hidden></div>
+<script src="data/tour.js"></script>
+<script src="viewer/viewer.js"></script>
+</body>
+</html>
